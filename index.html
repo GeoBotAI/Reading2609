@@ -1,0 +1,111 @@
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+
+interface CertificateModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function CertificateModal({ open, onOpenChange }: CertificateModalProps) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-4xl border-0 p-0 bg-transparent">
+        <div className="relative overflow-hidden bg-gradient-cyber rounded-3xl p-8 text-center">
+          {/* Lightning Border Animation */}
+          <div className="absolute inset-0 bg-gradient-to-r from-cta via-accent to-glow-intense rounded-3xl p-1">
+            <div className="w-full h-full bg-card rounded-3xl"></div>
+          </div>
+          
+          {/* Content */}
+          <div className="relative z-10 p-8">
+            {/* Lightning Bolts */}
+            <div className="flex justify-center items-center gap-4 mb-6">
+              <span className="text-6xl md:text-8xl pulse-cyber text-cta">⚡</span>
+              <span className="text-6xl md:text-8xl pulse-cyber text-accent delay-200">⚡</span>
+              <span className="text-6xl md:text-8xl pulse-cyber text-glow-intense delay-400">⚡</span>
+            </div>
+            
+            {/* Certificate Title */}
+            <h1 className="font-orbitron text-4xl md:text-6xl font-bold text-glow mb-4 tracking-wider">
+              CYBER QUEST
+            </h1>
+            <h2 className="font-orbitron text-3xl md:text-5xl font-bold text-accent mb-8">
+              COMPLETED!
+            </h2>
+            
+            {/* Main Message */}
+            <div className="glass-panel rounded-2xl p-6 mb-8">
+              <p className="text-2xl md:text-3xl font-bold text-glow mb-4">
+                🏆 CYBER QUEST COMPLETE! 🏆
+              </p>
+              <p className="text-xl md:text-2xl text-foreground mb-6">
+                You conquered ALL modules like a true
+                <br />
+                <span className="text-cta font-orbitron text-3xl">CYBER CHAMPION!</span>
+              </p>
+              
+              {/* Achievement Stats */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div className="bg-background/50 rounded-lg p-3">
+                  <div className="text-cta text-2xl font-orbitron">30</div>
+                  <div className="text-sm text-muted-foreground">SOUNDS</div>
+                </div>
+                <div className="bg-background/50 rounded-lg p-3">
+                  <div className="text-accent text-2xl font-orbitron">20</div>
+                  <div className="text-sm text-muted-foreground">WORDS</div>
+                </div>
+                <div className="bg-background/50 rounded-lg p-3">
+                  <div className="text-glow-intense text-2xl font-orbitron">8</div>
+                  <div className="text-sm text-muted-foreground">SENTENCES</div>
+                </div>
+                <div className="bg-background/50 rounded-lg p-3">
+                  <div className="text-gold text-2xl font-orbitron">1</div>
+                  <div className="text-sm text-muted-foreground">STORY</div>
+                </div>
+              </div>
+              
+              {/* Main Achievement Message */}
+              <div className="bg-gradient-glow rounded-xl p-6 text-background">
+                <p className="text-2xl md:text-3xl font-bold mb-2">
+                  Tell Mr Tew you earned
+                </p>
+                <p className="text-4xl md:text-5xl font-orbitron font-bold text-shadow-lg">
+                  5 DOJOS
+                </p>
+                <p className="text-xl md:text-2xl font-bold">
+                  to celebrate your hard work!!
+                </p>
+              </div>
+            </div>
+            
+            {/* Celebration Elements */}
+            <div className="flex justify-center items-center gap-6 mb-8">
+              <span className="text-4xl animate-bounce">🎉</span>
+              <span className="text-4xl animate-bounce delay-100">🚀</span>
+              <span className="text-4xl animate-bounce delay-200">💎</span>
+              <span className="text-4xl animate-bounce delay-300">🔥</span>
+              <span className="text-4xl animate-bounce delay-400">⭐</span>
+            </div>
+            
+            {/* Close Button */}
+            <Button 
+              variant="success" 
+              size="xl"
+              onClick={() => onOpenChange(false)}
+              className="font-pixelated text-lg px-8 py-4 btn-hover-lift shadow-glow"
+            >
+              <span className="mr-3">⚡</span>
+              AWESOME!
+              <span className="ml-3">⚡</span>
+            </Button>
+          </div>
+          
+          {/* Background Effects */}
+          <div className="absolute top-10 left-10 w-20 h-20 bg-cta rounded-full blur-2xl opacity-50 animate-pulse"></div>
+          <div className="absolute bottom-10 right-10 w-24 h-24 bg-accent rounded-full blur-2xl opacity-50 animate-pulse delay-500"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-glow-intense rounded-full blur-3xl opacity-30 animate-pulse delay-1000"></div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
